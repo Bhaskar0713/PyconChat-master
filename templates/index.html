@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PyConChat Web</title>
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  <style>
+    body { font-family: Arial; background: #f0f0f5; display: flex; height: 100vh; justify-content: center; align-items: center; }
+    #container { background: #fff; width: 400px; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ccc; }
+    input, button { width: 100%; padding: 10px; margin: 5px 0; border-radius: 5px; }
+    #chat-box { height: 300px; overflow-y: auto; background: #f8f8f8; padding: 10px; border-radius: 5px; }
+    #chat-section { display: none; }
+    button { background: #007bff; color: white; border: none; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="join-section">
+      <h3>PyConChat Web</h3>
+      <input id="username" placeholder="Enter username">
+      <input id="group" placeholder="Enter group name">
+      <button id="join">Join Chat</button>
+    </div>
+
+    <div id="chat-section">
+      <h3>Chat Room</h3>
+      <div id="chat-box"></div>
+      <input id="message" placeholder="Type message or command">
+      <button id="send">Send</button>
+    </div>
+  </div>
+</body>
+</html>
+
